@@ -1,0 +1,980 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-gwes2ivw><head><meta name="robots" content="noindex"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>API coverage | cyber-figma</title><link rel="canonical" href="https://cyberuni.github.io/cyber-figma/pr-preview/pr-107/reference/api-coverage/"/><link rel="sitemap" href="/cyber-figma/pr-preview/pr-107/sitemap-index.xml"/><link rel="shortcut icon" href="/cyber-figma/pr-preview/pr-107/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="API coverage"/><meta property="og:type" content="article"/><meta property="og:url" content="https://cyberuni.github.io/cyber-figma/pr-preview/pr-107/reference/api-coverage/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every Figma REST API endpoint group, its status in cyber-figma, and what it costs to call."/><meta property="og:site_name" content="cyber-figma"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every Figma REST API endpoint group, its status in cyber-figma, and what it costs to call."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/cyber-figma/pr-preview/pr-107/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/cyber-figma/pr-preview/pr-107/_astro/common.Bk97e_5z.css"><style>@layer starlight.components.icon{svg[data-astro-cid-qlqvjidm]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/cyber-figma/pr-preview/pr-107/_astro/page.BBhK4Yit.js"></script></head><body data-astro-cid-gwes2ivw><a class="sl-skip-link" href="#_top" data-astro-cid-3ocs75il>Skip to content</a><div class="page sl-flex" data-astro-cid-lo5g4jw2><header class="header" data-astro-cid-lo5g4jw2><div class="header" data-astro-cid-md32vsil><div class="title-wrapper sl-flex" data-astro-cid-md32vsil><a href="/cyber-figma/pr-preview/pr-107/" class="site-title sl-flex" data-astro-cid-dsjkhjw4><span translate="no" data-astro-cid-dsjkhjw4>cyber-figma</span></a></div><div class="sl-flex print:hidden" data-astro-cid-md32vsil><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-t7ea6avd="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-t7ea6avd><svg data-astro-cid-t7ea6avd="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-t7ea6avd>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-t7ea6avd><kbd data-astro-cid-t7ea6avd>Ctrl</kbd><kbd data-astro-cid-t7ea6avd>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-t7ea6avd><div class="dialog-frame sl-flex" data-astro-cid-t7ea6avd><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-t7ea6avd>Cancel</button><div class="search-container" data-astro-cid-t7ea6avd><div id="starlight__search" data-astro-cid-t7ea6avd></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/cyber-figma/pr-preview/pr-107/_astro/Search.astro_astro_type_script_index_0_lang.B-UHrW6K.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-md32vsil><div class="sl-flex social-icons" data-astro-cid-md32vsil><a href="https://github.com/cyberuni/cyber-figma" rel="me" class="sl-flex" data-astro-cid-x5mneona><span class="sr-only" data-astro-cid-x5mneona>GitHub</span><svg data-astro-cid-x5mneona="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-wcnn6d5q="true"><label style="--sl-select-width: 6.25em" data-astro-cid-blpv24t3><span class="sr-only" data-astro-cid-blpv24t3>Select theme</span><span class="icon label-icon" data-astro-cid-blpv24t3><svg class="sl-theme-icon-dark" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-blpv24t3><option value="dark" data-astro-cid-blpv24t3>Dark</option><option value="light" data-astro-cid-blpv24t3>Light</option><option value="auto" selected data-astro-cid-blpv24t3>Auto</option></select><svg class="icon caret" data-astro-cid-blpv24t3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-lo5g4jw2><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-342xcgqp><svg class="open-menu" data-astro-cid-342xcgqp="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-342xcgqp="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-342xcgqp>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-lo5g4jw2="true"><div class="sidebar-content sl-flex" data-astro-cid-lo5g4jw2><sl-sidebar-state-persist data-hash="1ro9vwu" data-astro-cid-ttdlw34y="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><details open data-astro-cid-q23qjcfi><summary data-astro-cid-q23qjcfi><span class="group-label" data-astro-cid-q23qjcfi><span class="large" data-astro-cid-q23qjcfi>Getting Started</span></span><svg class="caret" data-astro-cid-q23qjcfi="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/installation/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>Installation</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/authentication/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>Authentication</span></a></li></ul></details></li><li data-astro-cid-q23qjcfi><details open data-astro-cid-q23qjcfi><summary data-astro-cid-q23qjcfi><span class="group-label" data-astro-cid-q23qjcfi><span class="large" data-astro-cid-q23qjcfi>CLI</span></span><svg class="caret" data-astro-cid-q23qjcfi="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>CLI overview</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/files/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>file</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/projects/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>project</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/comments/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>comment</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/users/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>user</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/library/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>component, component-set, style</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/webhooks/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>webhook</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/variables/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>variable</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/dev-resources/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>dev-resource</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/analytics/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>analytics</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/activity-logs/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>activity-log</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/developer-logs/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>developer-log</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/ai-usage/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>ai-usage</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/discovery/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>discovery</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/payments/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>payment</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/cli/oembed/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>oembed</span></a></li></ul></details></li><li data-astro-cid-q23qjcfi><details open data-astro-cid-q23qjcfi><summary data-astro-cid-q23qjcfi><span class="group-label" data-astro-cid-q23qjcfi><span class="large" data-astro-cid-q23qjcfi>MCP</span></span><svg class="caret" data-astro-cid-q23qjcfi="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/mcp/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>MCP server</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/mcp/tools/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>Tool reference</span></a></li></ul></details></li><li data-astro-cid-q23qjcfi><details open data-astro-cid-q23qjcfi><summary data-astro-cid-q23qjcfi><span class="group-label" data-astro-cid-q23qjcfi><span class="large" data-astro-cid-q23qjcfi>Skills</span></span><svg class="caret" data-astro-cid-q23qjcfi="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/skills/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>Agent skills</span></a></li></ul></details></li><li data-astro-cid-q23qjcfi><details open data-astro-cid-q23qjcfi><summary data-astro-cid-q23qjcfi><span class="group-label" data-astro-cid-q23qjcfi><span class="large" data-astro-cid-q23qjcfi>Reference</span></span><svg class="caret" data-astro-cid-q23qjcfi="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-q23qjcfi><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/reference/plans-and-limits/" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>Plans and limits</span></a></li><li data-astro-cid-q23qjcfi><a href="/cyber-figma/pr-preview/pr-107/reference/api-coverage/" aria-current="page" data-astro-cid-q23qjcfi><span data-astro-cid-q23qjcfi>API coverage</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-tgyevnws><div class="social-icons" data-astro-cid-tgyevnws><a href="https://github.com/cyberuni/cyber-figma" rel="me" class="sl-flex" data-astro-cid-x5mneona><span class="sr-only" data-astro-cid-x5mneona>GitHub</span><svg data-astro-cid-x5mneona="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-wcnn6d5q="true"><label style="--sl-select-width: 6.25em" data-astro-cid-blpv24t3><span class="sr-only" data-astro-cid-blpv24t3>Select theme</span><span class="icon label-icon" data-astro-cid-blpv24t3><svg class="sl-theme-icon-dark" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-wcnn6d5q="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-blpv24t3><option value="dark" data-astro-cid-blpv24t3>Dark</option><option value="light" data-astro-cid-blpv24t3>Light</option><option value="auto" selected data-astro-cid-blpv24t3>Auto</option></select><svg class="icon caret" data-astro-cid-blpv24t3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-qlqvjidm><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-lo5g4jw2><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-7kqpuw4w><aside class="right-sidebar-container print:hidden" data-astro-cid-7kqpuw4w><div class="right-sidebar" data-astro-cid-7kqpuw4w><div class="lg:sl-hidden" data-astro-cid-dp4x25gc><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-vx3urlsy="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-vx3urlsy><details id="starlight__mobile-toc" data-astro-cid-vx3urlsy><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-vx3urlsy><span class="toggle sl-flex" data-astro-cid-vx3urlsy>On this page<svg class="caret" data-astro-cid-vx3urlsy="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-qlqvjidm><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-vx3urlsy></span></summary><div class="dropdown" data-astro-cid-vx3urlsy><ul class="isMobile" style="--depth: 0;" data-astro-cid-rbrnjtj6><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#_top" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#legend" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Legend</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#surface-size" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Surface size</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#coverage-by-endpoint-group" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Coverage by endpoint group</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#operation-level-inventory" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Operation-level inventory</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-rbrnjtj6><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#files" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Files</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#projects" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Projects</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#comments" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Comments</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#comment-reactions" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Comment Reactions</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#users" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Users</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#components-component-sets-and-styles" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Components, Component Sets, and Styles</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#webhooks-v2" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Webhooks v2</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#variables" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Variables</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#dev-resources" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Dev Resources</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#library-analytics" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Library Analytics</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#activity-logs" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Activity Logs</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#developer-logs" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Developer Logs</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#ai-usage" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>AI Usage</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#discovery" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Discovery</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#payments" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Payments</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#oembed" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>oEmbed</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#oauth-token-endpoints" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>OAuth token endpoints</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#scim" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>SCIM</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#pagination" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Pagination</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#known-spec-defects" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Known spec defects</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#errors" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Errors</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#documented-gaps" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Documented gaps</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#sources" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Sources</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/cyber-figma/pr-preview/pr-107/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-dp4x25gc><div class="sl-container" data-astro-cid-dp4x25gc><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-rbrnjtj6><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#_top" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#legend" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Legend</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#surface-size" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Surface size</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#coverage-by-endpoint-group" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Coverage by endpoint group</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#operation-level-inventory" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Operation-level inventory</span></a><ul style="--depth: 1;" data-astro-cid-rbrnjtj6><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#files" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Files</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#projects" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Projects</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#comments" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Comments</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#comment-reactions" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Comment Reactions</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#users" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Users</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#components-component-sets-and-styles" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Components, Component Sets, and Styles</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#webhooks-v2" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Webhooks v2</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#variables" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Variables</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#dev-resources" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Dev Resources</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#library-analytics" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Library Analytics</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#activity-logs" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Activity Logs</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#developer-logs" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Developer Logs</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#ai-usage" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>AI Usage</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#discovery" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Discovery</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#payments" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>Payments</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#oembed" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>oEmbed</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#oauth-token-endpoints" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>OAuth token endpoints</span></a></li><li style="--depth: 1;" data-astro-cid-rbrnjtj6><a href="#scim" style="--depth: 1;" data-astro-cid-rbrnjtj6><span style="--depth: 1;" data-astro-cid-rbrnjtj6>SCIM</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#pagination" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Pagination</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#known-spec-defects" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Known spec defects</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#errors" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Errors</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#documented-gaps" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Documented gaps</span></a></li><li style="--depth: 0;" data-astro-cid-rbrnjtj6><a href="#sources" style="--depth: 0;" data-astro-cid-rbrnjtj6><span style="--depth: 0;" data-astro-cid-rbrnjtj6>Sources</span></a></li></ul></nav></starlight-toc><script type="module" src="/cyber-figma/pr-preview/pr-107/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-7kqpuw4w><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-gwes2ivw><div class="content-panel" data-astro-cid-exyiep2b><div class="sl-container" data-astro-cid-exyiep2b><h1 id="_top" data-astro-cid-sidmj5ap>API coverage</h1></div></div><div class="content-panel" data-astro-cid-exyiep2b><div class="sl-container" data-astro-cid-exyiep2b><div class="sl-markdown-content"><p><code dir="auto">cyber-figma</code> is a curated wrapper, not a 1:1 mirror of the
+<a href="https://developers.figma.com/docs/rest-api/">Figma REST API</a>. This page tracks what is
+implemented, group by group.</p>
+<aside aria-label="Verified against doubles, not against a live Enterprise org" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Verified against doubles, not against a live Enterprise org</p><div class="starlight-aside__content"><p>Every group below is implemented, but the six <strong>Enterprise</strong>-gated groups — Variables,
+Library Analytics, Activity Logs, Developer Logs, AI Usage, and Discovery — were built and
+tested entirely against response doubles derived from the documentation. Their request
+shapes have never been proven against the real endpoints. Treat them as less trustworthy
+than the ungated groups until someone verifies them on an Enterprise org.</p></div></aside>
+<p>Coverage is measured against Figma’s own
+<a href="https://github.com/figma/rest-api-spec">OpenAPI specification</a>, <strong>v0.41.0</strong>, retrieved
+2026-08-11. That spec is labelled <strong>beta</strong> by Figma; where it and the prose docs disagree,
+the prose docs win.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="legend">Legend</h2><a class="sl-anchor-link" href="#legend"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Legend”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅</td>
+<td>Fully covered — every operation in the group is reachable</td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>Partially covered</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>Planned — not implemented yet</td>
+</tr>
+<tr>
+<td>🚫</td>
+<td>Out of scope — deliberately not wrapped</td>
+</tr>
+</tbody>
+</table>
+<p>Every operation is reachable from <strong>both</strong> the CLI and the MCP server, with one exception
+noted below. They share the same core, so nothing is CLI-only by accident.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="surface-size">Surface size</h2><a class="sl-anchor-link" href="#surface-size"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Surface size”</span></a></div>
+<p>The API is <strong>53 HTTP operations</strong>: 50 in the OpenAPI spec, plus the Discovery endpoint
+(documented but <em>absent from the spec</em>), plus 2 OAuth token endpoints. Of the 50 spec
+operations, <strong>11 mutate</strong> and 39 are read-only.</p>
+<p>Nothing in the REST API creates or deletes <strong>files, projects, teams, pages, or nodes</strong>. The
+write surface is deliberately narrow: comments, reactions, webhooks, variables, and dev
+resources. Any “edit the design” capability lives in the Plugin API, not here.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="coverage-by-endpoint-group">Coverage by endpoint group</h2><a class="sl-anchor-link" href="#coverage-by-endpoint-group"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Coverage by endpoint group”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Endpoint group</th>
+<th>Ops</th>
+<th>Status</th>
+<th>CLI namespace</th>
+<th>Rate tier</th>
+<th>Plan gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#files">Files</a></td>
+<td>6</td>
+<td>✅</td>
+<td><code dir="auto">file</code></td>
+<td>1–3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#projects">Projects</a></td>
+<td>3</td>
+<td>✅</td>
+<td><code dir="auto">project</code></td>
+<td>2–3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#comments">Comments</a></td>
+<td>3</td>
+<td>✅</td>
+<td><code dir="auto">comment</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#comment-reactions">Comment Reactions</a></td>
+<td>3</td>
+<td>✅</td>
+<td><code dir="auto">comment</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#users">Users</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">user</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#components-component-sets-and-styles">Components, Component Sets, Styles</a></td>
+<td>9</td>
+<td>✅</td>
+<td><code dir="auto">component</code>, <code dir="auto">component-set</code>, <code dir="auto">style</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#webhooks-v2">Webhooks v2</a></td>
+<td>7</td>
+<td>✅</td>
+<td><code dir="auto">webhook</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#variables">Variables</a></td>
+<td>3</td>
+<td>✅</td>
+<td><code dir="auto">variable</code></td>
+<td>2–3</td>
+<td><strong>Enterprise</strong></td>
+</tr>
+<tr>
+<td><a href="#dev-resources">Dev Resources</a></td>
+<td>4</td>
+<td>✅</td>
+<td><code dir="auto">dev-resource</code></td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#library-analytics">Library Analytics</a></td>
+<td>6</td>
+<td>✅</td>
+<td><code dir="auto">analytics</code></td>
+<td>3</td>
+<td><strong>Enterprise</strong></td>
+</tr>
+<tr>
+<td><a href="#activity-logs">Activity Logs</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">activity-log</code></td>
+<td>3</td>
+<td><strong>Enterprise</strong>, org admin</td>
+</tr>
+<tr>
+<td><a href="#developer-logs">Developer Logs</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">developer-log</code></td>
+<td>3</td>
+<td><strong>Enterprise + Governance+</strong></td>
+</tr>
+<tr>
+<td><a href="#ai-usage">AI Usage</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">ai-usage</code></td>
+<td>3</td>
+<td><strong>Enterprise</strong>, org admin</td>
+</tr>
+<tr>
+<td><a href="#discovery">Discovery</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">discovery</code></td>
+<td>2</td>
+<td><strong>Enterprise + Governance+</strong></td>
+</tr>
+<tr>
+<td><a href="#payments">Payments</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">payment</code></td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#oembed">oEmbed</a></td>
+<td>1</td>
+<td>✅</td>
+<td><code dir="auto">oembed</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#oauth-token-endpoints">OAuth token endpoints</a></td>
+<td>2</td>
+<td>🚫 Deferred</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="#scim">SCIM</a></td>
+<td>—</td>
+<td>🚫 Out of scope</td>
+<td>—</td>
+<td>—</td>
+<td>Organization+</td>
+</tr>
+</tbody>
+</table>
+<p>Each CLI namespace is documented in the <a href="/cyber-figma/cli/commands/">command reference</a>, and
+its tools in the <a href="/cyber-figma/pr-preview/pr-107/mcp/tools/">tool reference</a>. Plan gates and rate tiers are
+explained on
+<a href="/cyber-figma/pr-preview/pr-107/reference/plans-and-limits/">Plans and limits</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="operation-level-inventory">Operation-level inventory</h2><a class="sl-anchor-link" href="#operation-level-inventory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Operation-level inventory”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="files">Files</h3><a class="sl-anchor-link" href="#files"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files”</span></a></div>
+<p>Six read-only operations.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Tier</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get file JSON</td>
+<td><code dir="auto">GET /v1/files/{file_key}</code></td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get JSON for specific nodes</td>
+<td><code dir="auto">GET /v1/files/{file_key}/nodes</code></td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Render images of nodes</td>
+<td><code dir="auto">GET /v1/images/{file_key}</code></td>
+<td>1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get image fills</td>
+<td><code dir="auto">GET /v1/files/{file_key}/images</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get file metadata</td>
+<td><code dir="auto">GET /v1/files/{file_key}/meta</code></td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get version history</td>
+<td><code dir="auto">GET /v1/files/{file_key}/versions</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Things a wrapper has to get right here:</p>
+<ul>
+<li><code dir="auto">GET file</code> returns the <strong>whole document tree</strong> with no pagination. Large files commonly
+answer <code dir="auto">400</code> or <code dir="auto">500</code> on timeout, so <code dir="auto">depth</code> and <code dir="auto">ids</code> have to be used aggressively — and
+a default that fetches everything is a bug, not a convenience.</li>
+<li><strong><code dir="auto">GET file meta</code> is Tier 3 while <code dir="auto">GET file</code> is Tier 1</strong>, so metadata-first listing flows
+are roughly 15× cheaper.</li>
+<li>Rendered image URLs <strong>expire after 30 days</strong>; image-fill URLs expire after <strong>no more
+than 14 days</strong>.</li>
+<li>On <code dir="auto">GET images</code>, a <code dir="auto">null</code> value in the <code dir="auto">images</code> map means <em>that node</em> failed to render,
+not that the request failed. Every requested node ID appears as a key regardless, so a
+<code dir="auto">null</code> must never be retried as an error.</li>
+<li><code dir="auto">editorType</code> on <code dir="auto">GET file meta</code> has a <strong>wider enum</strong> than on <code dir="auto">GET file</code>
+(<code dir="auto">figma | figjam | slides | buzz | sites | make</code> versus <code dir="auto">figma | figjam</code>). They are not
+the same type.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="projects">Projects</h3><a class="sl-anchor-link" href="#projects"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Projects”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Tier</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get projects in a team</td>
+<td><code dir="auto">GET /v1/teams/{team_id}/projects</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get project metadata</td>
+<td><code dir="auto">GET /v1/projects/{project_id}/meta</code></td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get files in a project</td>
+<td><code dir="auto">GET /v1/projects/{project_id}/files</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>There is <strong>no endpoint to discover a team ID from a token</strong> — Figma says so explicitly. The
+ID must be read out of the team page URL, which is why <code dir="auto">FIGMA_TEAM_ID</code> exists.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="comments">Comments</h3><a class="sl-anchor-link" href="#comments"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Comments”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get comments in a file</td>
+<td><code dir="auto">GET /v1/files/{file_key}/comments</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Add a comment ✏️</td>
+<td><code dir="auto">POST /v1/files/{file_key}/comments</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Delete a comment ✏️</td>
+<td><code dir="auto">DELETE /v1/files/{file_key}/comments/{comment_id}</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Replies must target a <strong>root comment</strong> — you cannot reply to a reply. Only the author may
+delete a comment. Writing comments requires <code dir="auto">file_comments:write</code>, which <strong>plan access
+tokens cannot use</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="comment-reactions">Comment Reactions</h3><a class="sl-anchor-link" href="#comment-reactions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Comment Reactions”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get reactions</td>
+<td><code dir="auto">GET /v1/files/{file_key}/comments/{comment_id}/reactions</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Add a reaction ✏️</td>
+<td><code dir="auto">POST /v1/files/{file_key}/comments/{comment_id}/reactions</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Delete a reaction ✏️</td>
+<td><code dir="auto">DELETE /v1/files/{file_key}/comments/{comment_id}/reactions</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">emoji</code> is an <strong>emoji shortcode</strong> (<code dir="auto">:heart:</code>, <code dir="auto">:+1::skin-tone-2:</code>), and on the <code dir="auto">DELETE</code> it
+is a required <strong>query</strong> parameter rather than a path segment. Only the person who made a
+reaction may remove it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="users">Users</h3><a class="sl-anchor-link" href="#users"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Users”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get the current user</td>
+<td><code dir="auto">GET /v1/me</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>The <code dir="auto">email</code> field appears <strong>only</strong> on this endpoint. It is the natural “verify my
+credentials” command, but <strong>plan access tokens cannot call it</strong>, so a connection check must
+fall back to something else in that mode.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="components-component-sets-and-styles">Components, Component Sets, and Styles</h3><a class="sl-anchor-link" href="#components-component-sets-and-styles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Components, Component Sets, and Styles”</span></a></div>
+<p>Three parallel families with identical shapes — nine operations, all read-only, all Tier 3.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Team-scoped (paginated)</th>
+<th>File-scoped</th>
+<th>By key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Components</td>
+<td><code dir="auto">GET /v1/teams/{team_id}/components</code></td>
+<td><code dir="auto">GET /v1/files/{file_key}/components</code></td>
+<td><code dir="auto">GET /v1/components/{key}</code></td>
+</tr>
+<tr>
+<td>Component Sets</td>
+<td><code dir="auto">GET /v1/teams/{team_id}/component_sets</code></td>
+<td><code dir="auto">GET /v1/files/{file_key}/component_sets</code></td>
+<td><code dir="auto">GET /v1/component_sets/{key}</code></td>
+</tr>
+<tr>
+<td>Styles</td>
+<td><code dir="auto">GET /v1/teams/{team_id}/styles</code></td>
+<td><code dir="auto">GET /v1/files/{file_key}/styles</code></td>
+<td><code dir="auto">GET /v1/styles/{key}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>They return only <em>published</em> library content</strong>, not every
+component in a file. The file-scoped variants require a <strong>main file key, not a branch
+key</strong>, because branches cannot publish.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="webhooks-v2">Webhooks v2</h3><a class="sl-anchor-link" href="#webhooks-v2"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Webhooks v2”</span></a></div>
+<p>The only family not on <code dir="auto">/v1/</code>. Four reads, three writes.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get webhooks by context or plan</td>
+<td><code dir="auto">GET /v2/webhooks</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Create a webhook ✏️</td>
+<td><code dir="auto">POST /v2/webhooks</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get a webhook</td>
+<td><code dir="auto">GET /v2/webhooks/{webhook_id}</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Update a webhook ✏️</td>
+<td><code dir="auto">PUT /v2/webhooks/{webhook_id}</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Delete a webhook ✏️</td>
+<td><code dir="auto">DELETE /v2/webhooks/{webhook_id}</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get webhook requests</td>
+<td><code dir="auto">GET /v2/webhooks/{webhook_id}/requests</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get team webhooks — <strong>deprecated</strong></td>
+<td><code dir="auto">GET /v2/teams/{team_id}/webhooks</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>The deprecated team-scoped list is superseded by <code dir="auto">GET /v2/webhooks?context=team&amp;context_id=…</code>.
+It is surfaced as <code dir="auto">webhook list-team</code> so an existing script keeps working, and it is the one
+operation with no MCP tool: an agent should never be steered onto a superseded endpoint.</p>
+<p>Event types: <code dir="auto">PING</code>, <code dir="auto">FILE_UPDATE</code>, <code dir="auto">FILE_VERSION_UPDATE</code>, <code dir="auto">FILE_DELETE</code>,
+<code dir="auto">LIBRARY_PUBLISH</code>, <code dir="auto">FILE_COMMENT</code>, <code dir="auto">DEV_MODE_STATUS_UPDATE</code>. A <code dir="auto">PUT</code> does <strong>not</strong> accept
+<code dir="auto">context</code> / <code dir="auto">context_id</code>, so a webhook cannot be re-targeted. Figma retries a failed
+delivery <strong>3 times with exponential backoff — at 5 minutes, 30 minutes, and 3 hours</strong> — and
+does <em>not</em> auto-deactivate persistently failing endpoints. There is no UI for webhooks; the
+API is the only management surface.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="variables">Variables</h3><a class="sl-anchor-link" href="#variables"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Variables”</span></a></div>
+<p><strong>Enterprise-only.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Tier</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get local variables</td>
+<td><code dir="auto">GET /v1/files/{file_key}/variables/local</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Get published variables</td>
+<td><code dir="auto">GET /v1/files/{file_key}/variables/published</code></td>
+<td>2</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Create / modify / delete ✏️</td>
+<td><code dir="auto">POST /v1/files/{file_key}/variables</code></td>
+<td><strong>3</strong></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">GET local</code> is the only place to read <strong>mode values</strong>; the published endpoint omits modes.
+The bulk write applies its arrays in a fixed order — collections, then modes, then
+variables, then mode values — and returns a <code dir="auto">tempIdToRealId</code> map.</p>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Caution</p><div class="starlight-aside__content"><p><strong>Variables changed via REST must be published before other files see them, and publishing
+is not a REST operation.</strong> It is a UI or plugin action, so a REST-only workflow cannot
+complete the round trip.</p></div></aside>
+<p>Limits: <strong>40 modes per collection</strong>, mode names ≤ 40 characters, <strong>5000 variables per
+collection</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="dev-resources">Dev Resources</h3><a class="sl-anchor-link" href="#dev-resources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Dev Resources”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get dev resources</td>
+<td><code dir="auto">GET /v1/files/{file_key}/dev_resources</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Bulk create ✏️</td>
+<td><code dir="auto">POST /v1/dev_resources</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Bulk update ✏️</td>
+<td><code dir="auto">PUT /v1/dev_resources</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Delete a dev resource ✏️</td>
+<td><code dir="auto">DELETE /v1/files/{file_key}/dev_resources/{dev_resource_id}</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Unlike variables, components, and styles, dev resources <strong>do not need to be published</strong> —
+they are live immediately.</p>
+<aside aria-label="A 2xx is not proof of success" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>A 2xx is not proof of success</p><div class="starlight-aside__content"><p>The bulk create and update endpoints have <strong>partial-success semantics</strong>: a <code dir="auto">200</code> can come
+back with an <code dir="auto">errors</code> array alongside <code dir="auto">links_created</code> / <code dir="auto">links_updated</code>. Documented failure
+causes are an unknown <code dir="auto">file_key</code>, a node already holding the <strong>maximum of 10 dev
+resources</strong>, and a duplicate URL on the same node. A client must inspect <code dir="auto">errors</code>.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="library-analytics">Library Analytics</h3><a class="sl-anchor-link" href="#library-analytics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Library Analytics”</span></a></div>
+<p>Six read-only endpoints under <code dir="auto">GET /v1/analytics/libraries/{file_key}/…</code>, all
+<strong>Enterprise-only</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Path suffix</th>
+<th><code dir="auto">group_by</code> (required)</th>
+<th>Date range?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">/component/actions</code></td>
+<td><code dir="auto">component</code> | <code dir="auto">team</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code dir="auto">/component/usages</code></td>
+<td><code dir="auto">component</code> | <code dir="auto">file</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code dir="auto">/style/actions</code></td>
+<td><code dir="auto">style</code> | <code dir="auto">team</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code dir="auto">/style/usages</code></td>
+<td><code dir="auto">style</code> | <code dir="auto">file</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code dir="auto">/variable/actions</code></td>
+<td><code dir="auto">variable</code> | <code dir="auto">team</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code dir="auto">/variable/usages</code></td>
+<td><code dir="auto">variable</code> | <code dir="auto">file</code></td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p>The <code dir="auto">…/actions</code> endpoints are <strong>time series</strong> and take <code dir="auto">start_date</code> / <code dir="auto">end_date</code>; the
+<code dir="auto">…/usages</code> endpoints are a <strong>snapshot</strong> and take no date range at all. Data is recalculated
+<strong>daily at 00:00 UTC</strong>, so polling more often is wasted. Rows the requesting user cannot
+see are <strong>name-obfuscated</strong> rather than dropped — they appear as <code dir="auto">Team not visible</code> /
+<code dir="auto">File not visible</code>, and must not be aggregated as a single real entity.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="activity-logs">Activity Logs</h3><a class="sl-anchor-link" href="#activity-logs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Activity Logs”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get activity logs</td>
+<td><code dir="auto">GET /v1/activity_logs</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Enterprise-only, org admins only.</strong> Requires org OAuth 2 with <code dir="auto">org:activity_log_read</code>, or
+a plan access token — the spec does <strong>not</strong> list personal access tokens for this endpoint.</p>
+<aside aria-label="Asymmetric pagination" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Asymmetric pagination</p><div class="starlight-aside__content"><p>The response advertises a <code dir="auto">cursor</code> and <code dir="auto">next_page</code>, but <strong>no <code dir="auto">cursor</code> request parameter is
+documented</strong> — there is nothing to pass it back to. Until Figma clarifies this, paging
+means shifting the <code dir="auto">start_time</code> / <code dir="auto">end_time</code> window and using <code dir="auto">order</code>.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="developer-logs">Developer Logs</h3><a class="sl-anchor-link" href="#developer-logs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Developer Logs”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get developer logs</td>
+<td><code dir="auto">POST /v1/developer_logs</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong><code dir="auto">POST</code> that reads</strong> — filters go in the body, not the query string. It is not a
+mutation. <strong>Enterprise + Governance+, org admins only, plan access token only.</strong> Records are
+retained <strong>30 days only</strong>, and the logs cover both REST API and <strong>MCP server</strong> requests.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="ai-usage">AI Usage</h3><a class="sl-anchor-link" href="#ai-usage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “AI Usage”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get daily AI usage</td>
+<td><code dir="auto">GET /v1/ai_usage/daily</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Enterprise-only, org admins, plan access token only.</strong> <code dir="auto">start_date</code> must be on or after
+<strong>2025-12-01</strong> and no more than 366 days before today. A <code dir="auto">user_email</code> matching no Figma user
+returns <strong><code dir="auto">400</code></strong>, not an empty list. Data <strong>lags real time by 5–6 hours</strong>, so current-day
+figures are unreliable.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="discovery">Discovery</h3><a class="sl-anchor-link" href="#discovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Discovery”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get text events</td>
+<td><code dir="auto">GET /v1/discovery</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Not in the OpenAPI spec" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Not in the OpenAPI spec</p><div class="starlight-aside__content"><p>Discovery is documented only in prose, at
+<a href="https://developers.figma.com/docs/rest-api/discovery-endpoints/">developers.figma.com/docs/rest-api/discovery-endpoints/</a>.
+Any client generated from Figma’s spec will simply be missing it — and absence cannot be
+detected by reading the spec, so other omissions may exist.</p></div></aside>
+<p><strong>Enterprise + Governance+, org admins only, OAuth 2 only.</strong> It is a two-stage API: the
+endpoint returns S3 download links keyed by hour, and you then fetch the JSON blobs.
+<code dir="auto">start_date</code> must be <strong>at least 1 hour in the past</strong>, and <code dir="auto">end_date</code> cannot be more than
+<strong>24 hours</strong> after it. Its error table is its own: <code dir="auto">429</code> is documented as <em>“more than 20 per
+second”</em>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="payments">Payments</h3><a class="sl-anchor-link" href="#payments"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Payments”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validate a purchase</td>
+<td><code dir="auto">GET /v1/payments</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Personal access token only</strong> — the docs state plainly that the Payments REST API does not
+support OAuth 2, and the spec lists no plan-token support either. You can only query
+resources you own.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="oembed">oEmbed</h3><a class="sl-anchor-link" href="#oembed"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “oEmbed”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Endpoint</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get an oEmbed response</td>
+<td><code dir="auto">GET /v1/oembed</code></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Follows the <a href="https://oembed.com/">oEmbed 1.0 spec</a>. Requires <code dir="auto">file_metadata:read</code> and is
+<strong>not usable with a plan access token</strong>. Distinctively, it is the only endpoint in the spec
+that can return <strong><code dir="auto">501 Not Implemented</code></strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="oauth-token-endpoints">OAuth token endpoints</h3><a class="sl-anchor-link" href="#oauth-token-endpoints"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “OAuth token endpoints”</span></a></div>
+<p><code dir="auto">GET https://www.figma.com/oauth</code>, <code dir="auto">POST /v1/oauth/token</code>, and <code dir="auto">POST /v1/oauth/refresh</code> are
+part of the HTTP surface but are not in the OpenAPI spec. <code dir="auto">cyber-figma</code>
+<a href="/cyber-figma/pr-preview/pr-107/authentication/#oauth-2">defers OAuth 2</a> — a local CLI should not carry a
+callback server and an app-review lifecycle.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scim">SCIM</h3><a class="sl-anchor-link" href="#scim"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SCIM”</span></a></div>
+<p>🚫 <strong>Out of scope.</strong> Figma’s SCIM API is explicitly <em>“distinct from the Figma REST API”</em> —
+a different host (<code dir="auto">https://www.figma.com/scim/v2/:tenantid</code>), different endpoints, and its
+own bearer token. It manages user lifecycle, not the design surface a REST wrapper is for.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="pagination">Pagination</h2><a class="sl-anchor-link" href="#pagination"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Pagination”</span></a></div>
+<p>Figma has no single pagination model. Six different ones are in use across the API, which is
+the single biggest source of implementation drift. <code dir="auto">cyber-figma</code> names each one and
+normalizes the ends: one options shape in, one result shape out, whatever the endpoint
+underneath does.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Where</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>URL cursor</strong></td>
+<td>Comment reactions, <code dir="auto">GET /v2/webhooks</code> with <code dir="auto">plan_api_id</code></td>
+<td><code dir="auto">cursor</code></td>
+<td><code dir="auto">pagination: { prev_page?, next_page? }</code> — complete URLs to call</td>
+</tr>
+<tr>
+<td><strong>URL page</strong></td>
+<td>File versions</td>
+<td><code dir="auto">page_size</code>, <code dir="auto">before</code> / <code dir="auto">after</code></td>
+<td><code dir="auto">pagination: { prev_page?, next_page? }</code></td>
+</tr>
+<tr>
+<td><strong>Id cursor</strong></td>
+<td>Team components, component sets, styles</td>
+<td><code dir="auto">page_size</code> (default 30, max <strong>1000</strong>), <code dir="auto">before</code> / <code dir="auto">after</code> — mutually exclusive, opaque</td>
+<td><code dir="auto">meta.cursor: { before?, after? }</code> integers</td>
+</tr>
+<tr>
+<td><strong>Row cursor</strong></td>
+<td>All 6 Library Analytics endpoints</td>
+<td><code dir="auto">cursor</code></td>
+<td><code dir="auto">{ rows, next_page: boolean, cursor? }</code>, max <strong>1000 rows/page</strong></td>
+</tr>
+<tr>
+<td><strong>Next cursor</strong></td>
+<td>AI Usage</td>
+<td><code dir="auto">cursor</code>, <code dir="auto">limit</code></td>
+<td><code dir="auto">{ rows, next_cursor, has_next_page }</code> — <code dir="auto">next_cursor</code> is the empty string once exhausted</td>
+</tr>
+<tr>
+<td><strong>Meta cursor</strong></td>
+<td>Developer Logs, in the <strong>body</strong></td>
+<td><code dir="auto">cursor</code>, <code dir="auto">limit</code></td>
+<td><code dir="auto">meta: { items, cursor, has_more }</code></td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>Everything else</td>
+<td>—</td>
+<td>The complete set in one response</td>
+</tr>
+</tbody>
+</table>
+<p>Each list endpoint declares its model once, and the CLI flags and MCP tool parameters are
+derived from that declaration. A command therefore cannot advertise a <code dir="auto">--cursor</code> its endpoint
+does not have.</p>
+<p><strong>Most endpoints do not paginate at all</strong> and return the complete set in one response —
+including <code dir="auto">GET file</code>, <code dir="auto">GET file nodes</code>, <code dir="auto">GET images</code>, <code dir="auto">GET file comments</code>, <code dir="auto">GET team projects</code>, <code dir="auto">GET project files</code>, every Variables endpoint, and every Dev Resources endpoint.
+On a large file or team that is a real scaling hazard, not a convenience.</p>
+<p><code dir="auto">GET /v1/activity_logs</code> is its own case: it has a <code dir="auto">limit</code> (default <strong>1000</strong>) and reports
+<code dir="auto">has_more</code>, but no usable cursor — page it by shifting the time window.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="known-spec-defects">Known spec defects</h2><a class="sl-anchor-link" href="#known-spec-defects"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Known spec defects”</span></a></div>
+<p>Figma’s OpenAPI specification has verified defects that a code generator will faithfully
+reproduce as bugs, which is why <code dir="auto">cyber-figma</code> does <strong>not</strong> generate its client from it.
+All re-verified against v0.41.0 on 2026-08-11.</p>
+<table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Status in v0.41.0</th>
+<th>What it costs you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integer params typed <code dir="auto">number</code> (<a href="https://github.com/figma/rest-api-spec/issues/86">#86</a>)</td>
+<td><strong>Still present, and broader than reported</strong> — 15 params across 6 endpoints</td>
+<td>Generators serialize <code dir="auto">30</code> as <code dir="auto">30.0</code>; Figma answers <code dir="auto">400 "'page_size' must be a valid number, received type String"</code>. Coerce to integer at the client boundary</td>
+</tr>
+<tr>
+<td><code dir="auto">GetFileNodesResponse</code> missing <code dir="auto">err</code> (<a href="https://github.com/figma/rest-api-spec/issues/81">#81</a>)</td>
+<td>Still present</td>
+<td>A spec-typed client discards a field the API returns</td>
+</tr>
+<tr>
+<td><code dir="auto">err</code> typed as always-<code dir="auto">null</code> on <code dir="auto">GET images</code></td>
+<td>Still present</td>
+<td>On a <code dir="auto">400</code>, <code dir="auto">err</code> carries the diagnostic naming the invalid parameter — the best error detail the API gives. Type it <code dir="auto">string | null</code></td>
+</tr>
+<tr>
+<td>Analytics param named <code dir="auto">file_key</code> vs the docs’ <code dir="auto">library_file_key</code> (<a href="https://github.com/figma/rest-api-spec/issues/28">#28</a>)</td>
+<td>Still present</td>
+<td>Cosmetic; affects generated naming only</td>
+</tr>
+<tr>
+<td><code dir="auto">GetFileResponse</code> missing <code dir="auto">linkAccess</code> (<a href="https://github.com/figma/rest-api-spec/issues/30">#30</a>)</td>
+<td><strong>Fixed</strong> — present in v0.41.0, though the issue is still open</td>
+<td>None; ignore the issue</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="errors">Errors</h2><a class="sl-anchor-link" href="#errors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Errors”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning, and the non-obvious causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">400</code></td>
+<td>Invalid or malformed parameters — <strong>and also returned when the requested resources are too large and the request times out</strong></td>
+</tr>
+<tr>
+<td><code dir="auto">401</code></td>
+<td>Token missing or incorrect. Notably <strong>not</strong> declared on the Files endpoints</td>
+</tr>
+<tr>
+<td><code dir="auto">403</code></td>
+<td>Valid request, refused: insufficient permissions, an HTTP rather than HTTPS request, <strong>or an expired/invalid token</strong>. So token expiry presents as <code dir="auto">403</code>, not <code dir="auto">401</code></td>
+</tr>
+<tr>
+<td><code dir="auto">404</code></td>
+<td>File or resource not found</td>
+</tr>
+<tr>
+<td><code dir="auto">429</code></td>
+<td>Rate limited — see <a href="/cyber-figma/pr-preview/pr-107/reference/plans-and-limits/">Plans and limits</a></td>
+</tr>
+<tr>
+<td><code dir="auto">500</code></td>
+<td>Internal error, “most commonly occurs for very large image render requests”</td>
+</tr>
+<tr>
+<td><code dir="auto">501</code></td>
+<td>oEmbed only</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="documented-gaps">Documented gaps</h2><a class="sl-anchor-link" href="#documented-gaps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Documented gaps”</span></a></div>
+<p>Stated as gaps rather than guessed at:</p>
+<ul>
+<li><strong>No file, project, or team creation or deletion, and no node editing.</strong> Not exposed by
+the REST API at all — that lives in the Plugin API.</li>
+<li><strong>No publish endpoint.</strong> Variables written via REST must be published before other files
+see them, but publishing is a UI or plugin action.</li>
+<li><strong>No team-ID discovery.</strong> Explicitly acknowledged by Figma.</li>
+<li><strong><code dir="auto">selections:read</code></strong> is a documented OAuth scope with <strong>no documented endpoint that
+consumes it</strong>.</li>
+<li><strong><code dir="auto">file_code_connect:write</code></strong> is referenced on the plan-access-tokens page but is absent
+from the published scopes table.</li>
+<li><strong>Activity Logs cursor pagination</strong> — the response returns a cursor with nowhere to send
+it back.</li>
+<li><strong>The accepted emoji shortcode list</strong> lives in an external file linked from the docs, not
+in any schema.</li>
+<li><strong>Personal access token count limits and rotation</strong> are undocumented; there is no
+auto-rotation.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<ul>
+<li><a href="https://developers.figma.com/docs/rest-api/">Figma REST API documentation</a></li>
+<li><a href="https://github.com/figma/rest-api-spec">Figma OpenAPI specification</a> — v0.41.0</li>
+<li><a href="https://developers.figma.com/docs/rest-api/errors/">Errors</a></li>
+<li><a href="https://developers.figma.com/docs/rest-api/discovery-endpoints/">Discovery endpoints</a></li>
+<li>In-repo research: <a href="https://github.com/cyberuni/cyber-figma/blob/main/docs/research/figma-rest-api.md"><code dir="auto">docs/research/figma-rest-api.md</code></a></li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-vl7p3bzi><div class="meta sl-flex" data-astro-cid-vl7p3bzi><a href="https://github.com/cyberuni/cyber-figma/edit/main/apps/web/src/content/docs/reference/api-coverage.md" class="sl-flex print:hidden" data-astro-cid-hw3kf6iv><svg data-astro-cid-hw3kf6iv="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-qlqvjidm><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-25pdvwj3><a href="/cyber-figma/pr-preview/pr-107/reference/plans-and-limits/" rel="prev" data-astro-cid-25pdvwj3><svg data-astro-cid-25pdvwj3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-qlqvjidm><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-25pdvwj3>Previous<br data-astro-cid-25pdvwj3><span class="link-title" data-astro-cid-25pdvwj3>Plans and limits</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
