@@ -10,9 +10,9 @@
 	"license": "MIT",
 	"keywords": ["figma", "mcp", "cli", "agent", "design"],
 	"skills": "./skills/",
+	"mcpServers": "./mcp.json",
 	"interface": {
 		"displayName": "Cyber Figma",
 		"category": "design"
-	},
-	"mcpServers": "./mcp.json"
+	}
 }
