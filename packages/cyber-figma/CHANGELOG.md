@@ -1,5 +1,12 @@
 # cyber-figma
 
+## 0.2.2
+
+### Patch Changes
+
+- 4a53f9b: Update runtime dependencies.
+- 4a53f9b: Update runtime dependencies.
+
 ## 0.2.1
 
 ### Patch Changes
